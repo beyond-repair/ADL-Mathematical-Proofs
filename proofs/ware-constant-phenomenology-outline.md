@@ -1,32 +1,35 @@
 # Ware Constant Phenomenology — Outline & Derivation Sketch
 
-**Status**: Outline / Hypothesis (Pending full formalization and falsification)
+**Status**: Outline / Hypothesis (Pending full formalization, symbolic verification, and falsification)
 
-**Objective**: Formalize the observed phenomenology W ≈ 0.080000 and explore derivations from informational or coherence field principles.
+**Objective**: Maintain a rigorous distinction between the research reference value and any proposed physical derivation or significance.
 
-## Locked Invariants (Candidate)
-- W = 0.080000 (phenomenological value; precision subject to verification)
-- Dimensional consistency in any Proca-like or Lagrangian formulation
+## Critical Status (M1 Correction)
+- Baseline W = 0.08 is a **locked research convention and reference value only**.
+- It is **not** an established fundamental physical constant.
+- Numerical agreement (e.g., normalization arithmetic) does not establish derivation or physical meaning.
 
-## Assumptions Registry (see also /assumptions/)
-- A4 (Model): Informational or screened vacuum coherence may yield a characteristic scale near 0.08.
-- A2 (Empirical): Observed in specific parameter sweeps (M1/M2) within ADL frameworks. [Requires citation to source artifacts]
-- A3 (Literature): Analogous to certain fine-structure or coupling constants, but distinct.
+## Assumptions (see /assumptions/ware-constant-registry.md and canonical-symbol-registry.md)
+- A1: W = 0.08 as working reference (convention).
+- A4: Recursive W(n) and Coherence Drive coupling are provisional/theoretical.
 
-## Derivation Sketch
-1. Start from a Proca-like Lagrangian for a massive vector field with informational screening term.
-2. Identify stationary point or eigenvalue that stabilizes near W = 0.08.
-3. Relate to r₀ (characteristic radius) and exponential decay parameters.
-4. Check against anomaly resolutions (e.g., effective dark matter density contribution).
+## Derivation Sketch (Provisional)
+1. Distinguish baseline W from recursive W(n).
+2. Any Proca-like or informational screening Lagrangian must first pass dimensional analysis and conservation checks.
+3. Stationary points or eigenvalues near 0.08 are hypotheses until symbolically verified and falsification-resistant.
 
-## Falsification Paths
-- Compute exact symbolic stationary points with sympy; if none near 0.08 under minimal assumptions, revise model.
-- Numerical sweep of free parameters; document sensitivity.
-- Dimensional analysis: ensure W is dimensionless or properly scaled.
+## Falsification Paths (Required before upgrade)
+- Symbolic stationary analysis (SymPy) under minimal assumptions.
+- Dimensional consistency and boundary-condition checks.
+- Parameter sensitivity; demonstrate that agreement is not accidental.
+- Independent disproof attempts.
 
 ## Confidence
-Hypothesis — Unverified model suggestion. Requires deterministic computation and artifact cross-check.
+Hypothesis / Provisional ansatz — Numerical agreement alone is insufficient.
 
-## Next
-- Populate with actual equations from prior Coherence Drive / Ware Constant notes.
-- Add sympy verification notebook in /notebooks/.
+## Next (Recommended Sequence)
+- M1 complete: Canonical symbol registry + source reconciliation.
+- M2: Symbolic verification (SymPy) for normalization, derivatives, sensitivity, dimensions.
+- M3: Lean 4 theorem skeleton for properties that can actually be established.
+- M4: Coherence Drive formalization (coupling, fields, momentum conservation).
+- M5: Independent falsification campaign.
