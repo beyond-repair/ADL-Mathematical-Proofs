@@ -1,0 +1,32 @@
+# M1: Mathematical Source Reconciliation
+
+**Milestone Goal**: Prevent provisional phenomenological assumptions from becoming established mathematical results through repetition.
+
+## Governing Rules
+1. **No symbol drift**: Every variable must have one explicit definition, units, domain, and provenance.
+2. **No assumption laundering**: Hypotheses must remain hypotheses until independently verified.
+3. **No proof by numerical agreement**: A value matching a proposed constant does not establish its physical significance.
+
+## Source Reconciliation Findings
+Existing source notes preserve important distinctions:
+
+| Item                     | Existing definition / Role                          | Status                |
+| ------------------------ | --------------------------------------------------- | --------------------- |
+| Baseline Ware value      | W = 0.08 (research reference)                       | Working invariant (convention) |
+| Recursion normalization  | W(n) form; e.g. W(3) = 0.08 · e⁰ = 0.08          | Provisional ansatz    |
+| Reference index          | Normalization point (n=3 or equivalent)             | Normalization point   |
+| Exponential coefficient  | Free parameter in recursive expression              | Unvalidated parameter |
+| Coherence Drive coupling | Theoretical coupling term                           | Theoretical model     |
+| Momentum closure         | Surface integral of effective stress tensor         | Required validation   |
+
+**Normalization note**: W(3) = 0.08 · e⁰ = 0.08 verifies arithmetic only, not physical derivation.
+
+## Coherence Drive Proposed Structure (Theoretical)
+```
+\mathbf{F}_{\text{surface}} = \oint T_{\text{eff}}^{ij} \, dA_j
+T_{\text{eff}} = T_{\text{EM}} + W(n) \chi_{\rm vac} (\nabla \Psi_{\text{info}})
+```
+These equations remain theoretical until dimensions, field definitions, conservation properties, and boundary conditions are established.
+
+## Immediate Next
+Build the canonical Ware Constant mathematical specification (symbol table + assumptions + derivations + numerical checks + explicit falsification criteria). No changes to proposed constants or equations without documented justification.
