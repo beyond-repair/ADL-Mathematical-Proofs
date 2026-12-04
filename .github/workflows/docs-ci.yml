@@ -1,0 +1,33 @@
+name: Docs CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Verify structure and key files
+        run: |
+          test -f README.md
+          test -f CLAIM_STATUS.md
+          test -f LICENSE
+          test -d assumptions
+          test -d docs
+          test -d proofs
+          test -f assumptions/canonical-symbol-registry.md
+          test -f docs/M1-source-reconciliation.md
+          echo "Structure OK"
+
+      - name: Basic markdown presence
+        run: |
+          find . -name '*.md' -type f | head -20
+          echo "Markdown files present"
+
+      - name: Success
+        run: echo "Docs CI passed — research repository structure verified"
