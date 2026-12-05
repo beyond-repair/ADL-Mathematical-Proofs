@@ -3,7 +3,7 @@
 **Classification:** RESEARCH  
 **Claim Level:** ≤ 1 (mathematical framework / formalizations only)  
 **Status:** RESEARCH REPOSITORY — NOT A PRODUCT, NOT VALIDATED PHYSICS  
-**Last Verified:** 2026-12-04  
+**Last Verified:** 2026-12-05  
 **Governing source:** [ADL-Governance](https://github.com/beyond-repair/ADL-Governance)
 
 ## Evidence
@@ -32,4 +32,4 @@ RESEARCH. Termination conditions for RESEARCH class assessed as MET for current 
 
 ---
 
-*Re-audited 2026-12-04 by portfolio sweep. Matches README and tree evidence. Does not elevate claim.*
+*Re-audited 2026-12-05 by portfolio sweep. Matches README and tree evidence. Does not elevate claim.*
