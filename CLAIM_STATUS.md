@@ -3,13 +3,13 @@
 **Classification:** RESEARCH  
 **Claim Level:** ≤ 1 (mathematical framework / formalizations only)  
 **Status:** RESEARCH REPOSITORY — NOT A PRODUCT, NOT VALIDATED PHYSICS  
-**Last Verified:** 2026-12-05  
+**Last Verified:** 2026-12-12  
 **Governing source:** [ADL-Governance](https://github.com/beyond-repair/ADL-Governance)
 
 ## Evidence
 
 - README.md explicitly frames the repository as mathematical proofs, formalizations, and rigorous derivations around ADL theoretical frameworks (Ware Constant as research convention, Coherence Drive, informational physics).
-- Tree contains docs, assumptions registries, outline proofs, and empty formalizations/notebooks/proofs directories with .gitkeep. No executable product, no deployment.
+- Tree contains docs, assumption registries, a written recursion derivation, a SymPy check with pytest, and an unproved Lean skeleton (`sorry`). No executable product and no deployment. The SymPy check verifies identities of a provisional ansatz. It does not derive \(W = 0.08\) and it does not raise the claim level.
 - Explicit methodology: ADL-SEEM principles, assumption registries (A1–A4), falsification required, no symbol drift, no assumption laundering.
 - W = 0.08 locked only as research convention/reference value, not a fundamental constant.
 - No claims of experimental validation, thrust, or engineering deployment.
@@ -32,4 +32,6 @@ RESEARCH. Termination conditions for RESEARCH class assessed as MET for current 
 
 ---
 
-*Re-audited 2026-12-05 by portfolio sweep. Matches README and tree evidence. Does not elevate claim.*
+*Re-audited 2026-12-05 by portfolio sweep. Matches the then-current tree. Does not elevate claim.*
+
+*2026-12-12 cycle 1 updated the evidence bullets to match the recursion derivation and the SymPy checks. Claim level unchanged. The checks are ansatz algebra, not experimental validation.*

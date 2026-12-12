@@ -30,3 +30,6 @@ These equations remain theoretical until dimensions, field definitions, conserva
 
 ## Immediate Next
 Build the canonical Ware Constant mathematical specification (symbol table + assumptions + derivations + numerical checks + explicit falsification criteria). No changes to proposed constants or equations without documented justification.
+
+## Cycle 1 pointer (2026-12-12)
+M2 has started. The ansatz \(W(n) = 0.08\,e^{0.23(n-3)}\) is given algebraic identities and a SymPy check in `proofs/ware-constant-recursion-derivation.md` and `notebooks/ware-constant-symbolic.py`. Those identities do not modify the M1 locks: \(W = 0.08\) stays a research convention, normalization stays arithmetic, and the Coherence Drive coupling stays theoretical. No propulsion claim is added. Symbol-registry version 1.1 adds \(\xi\), \(n_0\), and \(W_\star\) without redefining \(W\).
