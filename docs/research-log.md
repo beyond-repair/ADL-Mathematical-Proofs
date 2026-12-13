@@ -141,3 +141,174 @@ Next proofs after that, in order:
 4. A falsification protocol for A4-WC-02 that names an observable which does not take \(0.08\) or \(0.23\) as the target.
 
 Not next: fitting \(0.08\), identifying \(W\) with \(W_\star\), or reading a notebook decimal as confirmation.
+
+## Cycle 2 — 2026-12-13
+
+**Project**: ADL-Mathematical-Proofs
+**Objective**: Machine-check the algebraic identities of the provisional recursion, then audit units and state the next lemmas without raising the claim.
+**Scope note**: \(W = 0.08\) is a research convention. This cycle does not call it a proved physical constant. `CLAIM_STATUS` stays RESEARCH, claim level ≤ 1.
+
+**Prior attempt**: A cycle-2 dispatch on 2026-12-12 ended before any commit. Confirmed at the start of this cycle: branch `cursor/ware-constant-m2-cycle1-7d35` was still at `1e9c83c49002e193e396acb3031fff5fb5b5ff0a`, the working tree was clean, there was no stash, and PR #1's head SHA was that same commit. No partial cycle-2 text was on the branch. PR #1 had no conversation comments and no review comments. The only open issue was PR #1 itself.
+
+### Accepted facts
+
+- The identities of \(W(n) = w \exp(\xi(n-n_0))\) below are theorems of Mathlib's real exponential, for real parameters, in `formalizations/WareConstantRecursion.lean`. The written pins are definitions in that file: \(w = 2/25\), \(\xi = 23/100\), \(n_0 = 3\). They are not axioms. There is no `axiom` declaration and no `sorry` proof. The word `sorry` occurs once, in the comment on `machineChecked`.
+- Normalization: \(\mathrm{ansatz}(w,\xi,n_0)(n_0) = w\). At the pins, \(W(3) = 2/25\), the exact encoding of the written normalization \(W(3) = 0.08\).
+- Step ratio: if \(w \neq 0\), then \(W(n+1)/W(n) = \exp(\xi)\). The multiplicative form \(W(n+1) = \exp(\xi)\, W(n)\) does not need \(w \neq 0\).
+- Derivative: \(dW/dn = \xi W(n)\) and \(d^{2}W/dn^{2} = \xi^{2} W(n)\), with no sign hypothesis.
+- Logarithmic derivative: if \(w > 0\), then \(d/dn \,\ln W(n) = \xi\).
+- Log-linearity: if \(w > 0\), then \(\ln W(n) = \ln w + \xi(n-n_0)\). The hypothesis keeps the identity off Mathlib's extension of `Real.log` through nonpositive values.
+- Monotonicity: if \(w > 0\) and \(\xi > 0\), then \(n \mapsto W(n)\) is strictly increasing. Both written pins meet the hypotheses, so the pinned \(W\) is strictly increasing. If \(w > 0\) and \(\xi < 0\), the map is not strictly increasing.
+- Deprecated indexing at the pins: \(W_{\mathrm{dep}}(n) = \exp(2\xi)\, W(n)\) and \(W_{\mathrm{dep}}(n) \neq W(n)\), using \(\exp(2\xi) \neq 1\).
+- \(w_{\mathrm{pin}} - W_\star = (8\pi - 25)/(100\pi)\), and \(w_{\mathrm{pin}} \neq W_\star\), because equality would force \(\pi = 25/8\), contradicting `irrational_pi` in Mathlib v4.36.0.
+- `#print axioms` on the exported theorems reports only `propext`, `Classical.choice`, and `Quot.sound`. `machineChecked` depends on no axioms. `sorryAx` does not appear. `machineChecked = true` reports that algebraic compile. It does not report a physical constant.
+- Structural observable \(\rho(n) = y(n+2)y(n)/y(n+1)^2\). On the ansatz with symbolic scale and coefficient, \(\rho - 1 = 0\). On \(\exp(n^2)\), \(\rho = \exp(2)\). On a quadratic exponent that still carries both written pins, the residual is \(-1 + \exp(23/50)\), which is not the zero expression. Symbol-registry version 1.2 adds \(y\) and \(\rho\) only.
+- The written coupling \(T_{\rm eff} = T_{\rm EM} + W(n)\,\chi_{\rm vac}(\nabla \Psi_{\rm info})\) is not dimensionally closed. \([W(n)] = 1\) reduces homogeneity to \([\chi_{\rm vac}(\nabla \Psi_{\rm info})] = [T_{\rm EM}]\), and the registry still has no units for \(\chi_{\rm vac}\) or \(\Psi_{\rm info}\). A spatial-gradient reading would leave the factorization of that product underdetermined. No factorization was adopted. The pins do not repair a missing dimension.
+- The classical divergence theorem is recorded as a surface-flux identity under explicit \(C^1\) hypotheses, with the integral over the whole boundary. It is not applied to \(T_{\rm eff}\). It is not machine-checked. A vanishing divergence makes the full-boundary flux zero; dropping the complementary portion is not a net source.
+
+### Rejected hypotheses
+
+- "\(W(3) = 0.08\) validates the pin." Still rejected. The Lean theorem is the normalization \(W(3) = 2/25\).
+- "Strict increase does not need a sign hypothesis on \(\xi\)." Rejected for \(w > 0\) and \(\xi < 0\) by `not_strictMono_of_neg_xi`.
+- "Inserting \(2/25\) and \(23/100\) makes a quadratic exponent pass \(\rho = 1\)." Rejected. The residual \(-1 + \exp(23/50)\) is not zero.
+- "The registry already closes the Coherence Drive coupling." Rejected by the dimensional audit. No unit was assigned in order to force a pass.
+- No propulsion hypothesis was opened. The surface-flux lemma has no force conclusion, and its hypotheses are not met by \(T_{\rm eff}\).
+
+### Open questions
+
+- Is there a derivation of \(\xi = 0.23\), or of the pin \(0.08\), that does not insert the value? Still none in this repository.
+- A2-WC-01 remains pending. The artifacts were not extracted, and they were not used as the \(\rho\) dataset.
+- A3-WC-01 remains an incomplete literature survey.
+- What measured sequence is \(y\)? Unanswered. Until \(y\) is identified, an uncertainty interval is pre-registered, and that interval is computed, the protocol is not executed and A4-WC-02 stays a hypothesis.
+- Which factorization of \([\chi_{\rm vac}][\Psi_{\rm info}]\), if any, should be a new A4 premise? This cycle left the question open rather than pick one. No coupling theorem exists while it stays open.
+- The quoted \(1/8\) bounds and the limits of Proposition 7 are still SymPy checks. They were not added to the Lean file.
+
+### Locked invariants
+
+- Every lock from cycle 1 stands. \(W = 0.08\) is a convention. Registry 1.1 meanings are unchanged. Version 1.2 adds \(y\) and \(\rho\) and nothing else.
+- `machineChecked` is an algebraic flag. Setting it without a recorded compile that has no `sorry` proof would be a false report.
+- \(\rho = 1\) is the structural target. It is not a target of \(0.08\) or \(0.23\).
+- No unit assignment for \(\chi_{\rm vac}\) or \(\Psi_{\rm info}\) was adopted.
+- The surface-flux lemma is not a propulsion result and is not applied to \(T_{\rm eff}\).
+- Claim level stays ≤ 1.
+
+### Verification evidence
+
+Toolchain: elan 4.5.0, Lean 4.36.0 (`611c117bfaf7`, Release), Lake 5.0.0-src+611c117, Mathlib tag `v4.36.0` at commit `fc4f59e577feb1a4956671bc04ac18aaaf8cd842`.
+
+Command:
+
+```text
+lake build
+```
+
+The run that compiled the final source reported:
+
+```text
+✔ [5760/5762] Built WareConstantRecursion (2.0s)
+Build completed successfully (5762 jobs).
+```
+
+A later `lake build` on the same source exited 0 and reported `Build completed successfully (5762 jobs).` Lake also prints a remote-URL notice for each dependency, rewriting an authenticated GitHub remote to the public URL. Those notices contain no theorem content. Exit code 0.
+
+`#print axioms` (via `lake env lean` on a scratch file that imports the module):
+
+```text
+'ADL.WareRecursion.ansatz_normalization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ADL.WareRecursion.ansatz_step_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ADL.WareRecursion.deriv_ansatz' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ADL.WareRecursion.second_deriv_ansatz' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ADL.WareRecursion.deriv_log_ansatz' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ADL.WareRecursion.ansatz_log_linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ADL.WareRecursion.strictMono_ansatz' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ADL.WareRecursion.not_strictMono_of_neg_xi' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ADL.WareRecursion.normalization_W_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ADL.WareRecursion.log_deriv_W' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ADL.WareRecursion.strictMono_W' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ADL.WareRecursion.deprecated_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ADL.WareRecursion.wPin_ne_wStar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ADL.WareRecursion.machineChecked' does not depend on any axioms
+```
+
+No `sorry` proof remains. `sorry` count in proofs: 0.
+
+SymPy, local, Python 3.12.3, sympy 1.14.0, pytest 9.2.0.
+
+Command:
+
+```text
+python3 -m pytest -q tests/test_ware_constant_symbolic.py
+```
+
+Output:
+
+```text
+.............                                                            [100%]
+13 passed in 0.76s
+```
+
+Exit code 0. Twelve of the tests are the cycle-1 suite. The thirteenth checks that \(\rho - 1 = 0\) on the ansatz, that \(\exp(n^2)\) gives \(\exp(2)\), and that the pin-carrying quadratic residual is not zero.
+
+Script transcript (`python3 notebooks/ware-constant-symbolic.py`):
+
+```text
+Ware recursion symbolic checks
+status: identities of the ansatz only; W = 0.08 is a research convention
+W_pin = 2/25
+xi = 23/100
+n_0 = 3
+normalization residual W(n_0) - W_pin = 0
+W(n+1)/W(n) = exp(23/100)
+dW/dn - xi*W residual = 0
+log-linearity residual = 0
+monotonicity hypotheses: W>0 and xi>0
+dW/dW_pin = exp(xi*(n - n_0))
+dW/dxi = W_pin*(n - n_0)*exp(xi*(n - n_0))
+dW/dn_0 = -W_pin*xi*exp(xi*(n - n_0))
+dW/dxi at n = n_0 = 0
+limit n -> +oo = oo
+limit n -> -oo = 0
+limit xi -> 0 = 2/25
+limit W_pin -> 0 = 0
+deprecated/canonical = exp(23/50)
+W_pin - W_star = (-25 + 8*pi)/(100*pi)
+quoted 1/8 crossing n = -400*log(2)/23 + 3 + 200*log(5)/23
+quoted bound is model-internal; not a no-ghost theorem
+dimension registry_reading: CONSISTENT
+dimension dimensionful_index_pure_xi: INCONSISTENT
+dimension dimensionful_index_with_inverse_unit: NOT_THE_WRITTEN_ANSATZ
+dimension W_versus_W_star: SAME_DIMENSION_NOT_SAME_QUANTITY
+structural rho residual on ansatz = 0
+structural rho on exp(n**2) = exp(2)
+structural rho residual on pin-carrying quadratic = -1 + exp(23/50)
+structural target is 1, not 0.08 or 0.23; no dataset
+all checks passed
+```
+
+Exit code 0.
+
+The surface-flux lemma was not compiled. The dimensional audit is a homogeneity argument, not a numeric check.
+
+### Confidence
+
+| Item | Classification |
+|------|----------------|
+| Lean theorems of normalization, step ratio, derivative, logarithmic derivative, log-linearity, monotonicity under the sign hypotheses, deprecated index, and \(W \neq W_\star\) | Deterministic |
+| SymPy residuals, including \(\rho - 1\) on the ansatz and the two rejections | Deterministic |
+| \(W = 0.08\), \(\xi = 0.23\), \(n_0 = 3\) as a description of a phenomenon | Hypothesis. Unchanged |
+| \(\rho = 1\) as a prediction about an unidentified sequence \(y\) | Hypothesis, and untested. The algebraic residual is Deterministic and is not this row |
+| Units of \(\chi_{\rm vac}\) and \(\Psi_{\rm info}\), and any coupling theorem | Unknown. The audit did not close them |
+| Surface-flux identity as the classical divergence theorem under the stated hypotheses | Deterministic as standard analysis, not re-proved here. Its application to \(T_{\rm eff}\) is unsupported |
+| Propulsion, thrust, momentum non-conservation | Unsupported. Not claimed |
+
+Empirical, Strong, and Moderate are not used.
+
+### Next milestone
+
+The algebraic milestone M3 is compiled. The next work is blocked on premises this cycle refused to invent.
+
+1. Do not assign \([\chi_{\rm vac}]\) or \([\Psi_{\rm info}]\) unless a later cycle registers that assignment as a new A4 premise and re-runs the homogeneity falsifier. Until then there is no coupling theorem.
+2. Do not apply the surface-flux lemma to \(T_{\rm eff}\) until that unit premise exists and a \(C^1\) field on a named region is defined, with the full boundary kept. No propulsion statement before that application.
+3. Execute the \(\rho\) protocol only after \(y\) is identified with a sequence that was not built from \(0.08\) or \(0.23\), and an uncertainty interval is pre-registered. The present algebraic check is not that execution.
+
+Not next: fitting \(0.08\), identifying \(W\) with \(W_\star\), or reading `machineChecked` as empirical validation.
