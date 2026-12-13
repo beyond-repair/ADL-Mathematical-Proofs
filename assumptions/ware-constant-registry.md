@@ -40,7 +40,7 @@ ADL-SEEM v3.0, as published in [beyond-repair/ADL-SEEM](https://github.com/beyon
 
 ## Open Questions
 - Exact provenance and first-principles derivation of baseline W.
-- Dimensional consistency and conservation properties of proposed Coherence Drive terms (\(\chi_{\rm vac}\), \(\Psi_{\rm info}\), \(T_{\rm eff}\) remain TBD).
-- Independent falsification criteria, against a named observable, before any confidence upgrade of A4-WC-02.
+- Dimensional consistency of the Coherence Drive coupling. Cycle 2 audited the written sum and left \([\chi_{\rm vac}]\) and \([\Psi_{\rm info}]\) TBD. The coupling is not dimensionally closed, and no coupling theorem is stated. Record: `proofs/coherence-drive-dimensional-audit.md`. The surface-flux identity in `proofs/momentum-closure-surface-flux.md` is not applied to \(T_{\rm eff}\).
+- Execution of the A4-WC-02 falsification protocol. The observable is named: \(\rho(n) = 1\), which is not \(0.08\) or \(0.23\). The dataset, the identification of \(y\), and the uncertainty interval are still absent, so the protocol is not run and A4-WC-02 is not upgraded. Record: `proofs/a4-wc-02-falsification-protocol.md`.
 - Whether \(\xi = 0.23\) has a derivation that does not put the value in by hand.
 - Living list for cycle 1: `docs/research-log.md`.

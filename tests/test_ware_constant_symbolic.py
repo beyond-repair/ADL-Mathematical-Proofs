@@ -109,6 +109,14 @@ def test_dimensional_inconsistency_is_flagged():
     assert rows["W_versus_W_star"] == "SAME_DIMENSION_NOT_SAME_QUANTITY"
 
 
+def test_structural_falsifier_does_not_target_the_pins():
+    mod = load_module()
+    result = mod.check_structural_falsifier()
+    assert result["ansatz_residual"] == 0
+    assert result["quadratic_rho"] == sp.exp(2)
+    assert sp.simplify(result["pinned_quadratic_residual"]) != 0
+
+
 def test_run_checks_and_main(capsys):
     mod = load_module()
     results = mod.run_checks()

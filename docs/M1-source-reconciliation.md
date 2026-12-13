@@ -33,3 +33,6 @@ Build the canonical Ware Constant mathematical specification (symbol table + ass
 
 ## Cycle 1 pointer (2026-12-12)
 M2 has started. The ansatz \(W(n) = 0.08\,e^{0.23(n-3)}\) is given algebraic identities and a SymPy check in `proofs/ware-constant-recursion-derivation.md` and `notebooks/ware-constant-symbolic.py`. Those identities do not modify the M1 locks: \(W = 0.08\) stays a research convention, normalization stays arithmetic, and the Coherence Drive coupling stays theoretical. No propulsion claim is added. Symbol-registry version 1.1 adds \(\xi\), \(n_0\), and \(W_\star\) without redefining \(W\).
+
+## Cycle 2 pointer (2026-12-13)
+The M1 locks are unchanged. Cycle 2 machine-checks the cycle-1 identities and audits the coupling. The audit does not assign units to \(\chi_{\rm vac}\) or \(\Psi_{\rm info}\), does not apply a momentum identity to \(T_{\rm eff}\), and does not add a propulsion claim. Symbol-registry version 1.2 adds only the falsification placeholders \(y\) and \(\rho\).

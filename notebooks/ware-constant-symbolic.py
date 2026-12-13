@@ -212,6 +212,55 @@ def check_quoted_ghost_bound() -> dict[str, sp.Expr]:
     return {"crossing": crossing, "ratio": sp.Rational(25, 16)}
 
 
+def successive_ratio_of_ratios(y, n) -> sp.Expr:
+    """ρ(n) = [y(n+2)/y(n+1)] / [y(n+1)/y(n)].
+
+    Under an exponential of an affine function this equals 1 for every scale
+    and every coefficient. The acceptance value is 1. It is not 0.08 or 0.23.
+    """
+    return sp.simplify((y(n + 2) * y(n)) / (y(n + 1) ** 2))
+
+
+def check_structural_falsifier() -> dict[str, sp.Expr]:
+    """Algebraic teeth of the A4-WC-02 protocol. Not a dataset and not a confirmation.
+
+    The ansatz gives ρ − 1 = 0 for arbitrary nonzero scale and arbitrary
+    coefficient, so the pins are not what the test accepts. A quadratic
+    exponent gives ρ = exp(2) ≠ 1. The same shape still fails when the
+    written pins are inserted into it. Inserting 0.08 and 0.23 does not
+    make a non-exponential pass.
+    """
+    w, xi, n0, n = sp.symbols("w xi n_0 n", real=True)
+
+    def affine(k):
+        return w * sp.exp(xi * (k - n0))
+
+    residual = sp.simplify(successive_ratio_of_ratios(affine, n) - 1)
+    if residual != 0:
+        raise AssertionError(f"ansatz ρ - 1 = {residual}")
+
+    def quadratic_exp(k):
+        return sp.exp(k**2)
+
+    rho_q = successive_ratio_of_ratios(quadratic_exp, n)
+    if sp.simplify(rho_q - sp.exp(2)) != 0:
+        raise AssertionError(f"exp(n^2) ρ = {rho_q}, expected exp(2)")
+    if sp.simplify(rho_q - 1) == 0:
+        raise AssertionError("quadratic exponent was not rejected")
+
+    def pinned_quadratic(k):
+        return W_PIN * sp.exp(XI * (k - N0) ** 2)
+
+    pinned_residual = sp.simplify(successive_ratio_of_ratios(pinned_quadratic, n) - 1)
+    if pinned_residual == 0:
+        raise AssertionError("pin-carrying quadratic exponent was not rejected")
+    return {
+        "ansatz_residual": residual,
+        "quadratic_rho": sp.simplify(rho_q),
+        "pinned_quadratic_residual": pinned_residual,
+    }
+
+
 def dimensional_analysis() -> list[dict[str, str]]:
     """State the units the ansatz can carry, and flag inconsistent readings.
 
@@ -301,6 +350,7 @@ def run_checks() -> dict:
         "w_minus_w_star": check_distinct_from_w_star(),
         "ghost_bound_quote": check_quoted_ghost_bound(),
         "dimensions": dimensional_analysis(),
+        "structural_falsifier": check_structural_falsifier(),
     }
 
 
@@ -337,6 +387,14 @@ def main() -> None:
     print("quoted bound is model-internal; not a no-ghost theorem")
     for row in results["dimensions"]:
         print(f"dimension {row['case']}: {row['verdict']}")
+    falsifier = results["structural_falsifier"]
+    print(f"structural rho residual on ansatz = {_fmt(falsifier['ansatz_residual'])}")
+    print(f"structural rho on exp(n**2) = {_fmt(falsifier['quadratic_rho'])}")
+    print(
+        "structural rho residual on pin-carrying quadratic = "
+        f"{_fmt(falsifier['pinned_quadratic_residual'])}"
+    )
+    print("structural target is 1, not 0.08 or 0.23; no dataset")
     print("all checks passed")
 
 

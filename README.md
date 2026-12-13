@@ -8,13 +8,15 @@ This repository separates three things that are easy to collapse: a research con
 
 **M1: Mathematical Source Reconciliation** — complete as a lock. \(W = 0.08\) is a research convention, not a fundamental constant. See `docs/M1-source-reconciliation.md`.
 
-**M2 cycle 1 (2026-12-12)** — started. Identities of the provisional recursion
+**M2 cycle 1 (2026-12-12)** — identities of the provisional recursion
 
 \[
 W(n) = 0.08\, e^{0.23(n-3)}
 \]
 
 are written in `proofs/ware-constant-recursion-derivation.md` and checked with SymPy. The formula remains a hypothesis (A4). Normalization \(W(3) = 0.08\) is algebra, not validation. Cycle record: `docs/research-log.md`.
+
+**M3 cycle 2 (2026-12-13)** — the same identities are machine-checked in `formalizations/WareConstantRecursion.lean` (Lean 4.36.0, Mathlib v4.36.0, no `sorry`). The pins are definitions, encoding \(0.08 = 2/25\) and \(0.23 = 23/100\). `machineChecked` reports that algebraic check only. A dimensional audit leaves the Coherence Drive coupling unclosed. A surface-flux lemma is stated and not applied. A falsification protocol names the observable \(\rho(n) = 1\) and is not run on a dataset. Claim level unchanged.
 
 ## Status legend
 
@@ -102,7 +104,7 @@ A lower rung does not promote a claim that a higher rung has not established. Nu
 ```
 /
 ├── proofs/             # Written arguments. Identities are labeled as identities.
-├── formalizations/     # Lean skeletons. `sorry` is unproved.
+├── formalizations/     # Lean proofs of the recursion identities. A `sorry` would be unproved.
 ├── notebooks/          # Symbolic checks (SymPy). Not physical fits.
 ├── assumptions/        # Symbol registry and A1–A4 assumption registry.
 ├── references/         # Literature mappings. Empty aside from the placeholder.
@@ -115,7 +117,10 @@ Cycle-1 entry points:
 - `proofs/ware-constant-recursion-derivation.md`
 - `notebooks/ware-constant-symbolic.py`
 - `tests/test_ware_constant_symbolic.py`
-- `formalizations/WareConstantRecursion.lean` (unproved)
+- `formalizations/WareConstantRecursion.lean` (algebraic identities compiled; not a physical constant)
+- `proofs/coherence-drive-dimensional-audit.md`
+- `proofs/momentum-closure-surface-flux.md`
+- `proofs/a4-wc-02-falsification-protocol.md`
 - `docs/research-log.md`
 
 ## Related repositories

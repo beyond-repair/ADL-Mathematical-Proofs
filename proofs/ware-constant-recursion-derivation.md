@@ -3,7 +3,7 @@
 **Status**: Mathematical identities of a provisional definition. The definition itself is a hypothesis.
 **Cycle**: 1 (2026-12-12)
 **Symbols**: `assumptions/canonical-symbol-registry.md` version 1.1. No symbol in this note is new relative to that registry.
-**Machine check**: `notebooks/ware-constant-symbolic.py`, exercised by `tests/test_ware_constant_symbolic.py`.
+**Machine check**: `notebooks/ware-constant-symbolic.py`, exercised by `tests/test_ware_constant_symbolic.py`. Cycle 2 additionally compiles Propositions 1–5, 8, and 9 in `formalizations/WareConstantRecursion.lean` (Lean 4.36.0, Mathlib v4.36.0, no `sorry`). The Lean file does not re-check the quoted \(1/8\) bounds or the limits; those remain with the SymPy script.
 
 This note does not establish a physical constant. \(W = 0.08\) is the locked research convention (A1-WC-01). The task name \(W_0\) is that same pin.
 
@@ -252,5 +252,7 @@ The ansatz as a description of a phenomenon is not yet falsifiable inside this r
 ## 6. Verification record
 
 The elementary proofs above stand on their own. The SymPy script checks the same algebra, including limits, partial derivatives, the deprecated-index factor, the \(W - W_\star\) expression, rational bounds for the quoted \(1/8\) samples, and the dimensional verdicts. Evidence level of that script: deterministic computation, checking formal algebra. It is not experimental data.
+
+Cycle 2 (2026-12-13) compiles the algebraic core in Lean. Normalization, the step ratio, the derivative and its logarithmic form, monotonicity under the sign hypotheses, log-linearity, the deprecated-index factor, and \(W \neq W_\star\) from the irrationality of \(\pi\) are theorems of Mathlib's real exponential applied to the definition. The pins are definitions in that file, not axioms. The compile record is in `docs/research-log.md`. A compiled identity of the definition is still an identity of the definition.
 
 Command and the cycle-1 transcript are copied in `docs/research-log.md`.

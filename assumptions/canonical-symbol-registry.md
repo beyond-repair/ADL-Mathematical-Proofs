@@ -2,7 +2,9 @@
 
 **Rule**: One active definition per symbol. Redefinition requires version increment + deprecation notice + compatibility statement.
 
-**Version**: 1.1 (2026-12-12, cycle 1). Clarifies units of \(n\) and adds \(\xi\), \(n_0\), and \(W_\star\). Does not change the locked meaning of \(W\).
+**Version**: 1.2 (2026-12-13, cycle 2). Adds the protocol placeholders \(y\) and \(\rho\). Does not change the locked meaning of \(W\), and does not change \(\xi\), \(n_0\), \(W(n)\), \(W_\star\), \(\chi_{\rm vac}\), \(\Psi_{\rm info}\), \(T_{\rm eff}\), or \(T_{\rm EM}\).
+
+Compatibility with 1.1: every 1.1 row is unchanged. \(y\) is not an alias of \(W\) or of \(W(n)\). \(\rho\) is not a value of \(W\).
 
 | Symbol | Definition | Units / Domain | Provenance | Status |
 |--------|------------|----------------|------------|--------|
@@ -17,6 +19,8 @@
 | \(\Psi_{\rm info}\) | Informational potential / field | TBD | Informational physics | Theoretical |
 | \(T_{\rm eff}\) | Effective stress-energy tensor | Energy/volume or equivalent | Coherence Drive proposal | Theoretical |
 | \(T_{\rm EM}\) | Electromagnetic stress-energy tensor | Standard | Physics | Established (background) |
+| \(y\) | Positive real sequence at integer indices. Input a future dataset would have to supply before A4-WC-02 can be tested. Not a laboratory quantity in this repository. | Dimensionless if compared with \(W(n)\). A dimensionful \(y\) is a different comparison. | `proofs/a4-wc-02-falsification-protocol.md` | Protocol placeholder |
+| \(\rho(n)\) | Ratio of successive ratios, \(y(n+2)y(n)/y(n+1)^2\). Acceptance value of the exponential-affine shape: \(1\). | Dimensionless | Same protocol | Protocol placeholder |
 
 **Notes**
 - All symbols require explicit units and domain before use in any derivation.
@@ -24,4 +28,5 @@
 - \(W(3) = 0.08\) is normalization of the ansatz, not evidence that the pin is a physical constant.
 - \(W\) and \(W_\star\) are not interchangeable. Their difference is \((8\pi - 25)/(100\pi) \neq 0\) because \(\pi \neq 25/8\).
 - Deprecated indexing \(W(n) = W\exp(\xi(n-1))\) is out of scope for new work here. It is a different function: it equals \(e^{2\xi} W(n)\), and \(e^{2\xi} \neq 1\).
-- See M1-source-reconciliation.md for the M1 status table. Cycle 1 does not reopen those locks.
+- See M1-source-reconciliation.md for the M1 status table. Cycle 1 does not reopen those locks. Cycle 2 does not reopen them either.
+- \(\rho(n) = 1\) is a structural target. It is not a rewriting of \(0.08\) or \(0.23\). Passing it would not select those pins. The protocol has no dataset.
