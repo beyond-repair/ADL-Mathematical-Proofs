@@ -29,7 +29,7 @@ Hypothesis / Provisional ansatz — Numerical agreement alone is insufficient.
 
 ## Next (Recommended Sequence)
 - M1 complete: Canonical symbol registry + source reconciliation.
-- M2: Symbolic verification (SymPy) for normalization, derivatives, sensitivity, dimensions.
-- M3: Lean 4 theorem skeleton for properties that can actually be established.
-- M4: Coherence Drive formalization (coupling, fields, momentum conservation).
-- M5: Independent falsification campaign.
+- M2 cycle 1 (started 2026-12-12): algebraic identities of \(W(n) = 0.08\,e^{0.23(n-3)}\) are written in `proofs/ware-constant-recursion-derivation.md` and checked by `notebooks/ware-constant-symbolic.py`. The ansatz remains a hypothesis. \(W = 0.08\) remains a convention.
+- M3 cycle 2 (2026-12-13): the Lean placeholders are replaced by compiled proofs of the algebraic identities. The ansatz remains a hypothesis. \(W = 0.08\) remains a convention.
+- M4: the coupling was audited and left dimensionally unclosed (`proofs/coherence-drive-dimensional-audit.md`). A surface-flux lemma is on record and is not applied (`proofs/momentum-closure-surface-flux.md`). No propulsion claim.
+- M5: the falsification observable is named, \(\rho(n) = 1\), and the protocol is not executed (`proofs/a4-wc-02-falsification-protocol.md`). Numerical agreement with 0.08 is not that campaign.
