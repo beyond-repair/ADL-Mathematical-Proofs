@@ -2,9 +2,9 @@
 
 **Rule**: One active definition per symbol. Redefinition requires version increment + deprecation notice + compatibility statement.
 
-**Version**: 1.2 (2026-12-13, cycle 2). Adds the protocol placeholders \(y\) and \(\rho\). Does not change the locked meaning of \(W\), and does not change \(\xi\), \(n_0\), \(W(n)\), \(W_\star\), \(\chi_{\rm vac}\), \(\Psi_{\rm info}\), \(T_{\rm eff}\), or \(T_{\rm EM}\).
+**Version**: 1.3 (2026-12-20, cycle 3). Adds the torus chart symbols used by the momentum-closure requirement. Does not change the locked meaning of \(W\), and does not change \(\xi\), \(n_0\), \(W(n)\), \(W_\star\), \(\chi_{\rm vac}\), \(\Psi_{\rm info}\), \(T_{\rm eff}\), \(T_{\rm EM}\), \(y\), or \(\rho\).
 
-Compatibility with 1.1: every 1.1 row is unchanged. \(y\) is not an alias of \(W\) or of \(W(n)\). \(\rho\) is not a value of \(W\).
+Compatibility with 1.2: every 1.2 row is unchanged. \(y\) remains the protocol sequence. It is not a torus coordinate. The new coordinate symbols are \(x_1, x_2, x_3\).
 
 | Symbol | Definition | Units / Domain | Provenance | Status |
 |--------|------------|----------------|------------|--------|
@@ -21,6 +21,10 @@ Compatibility with 1.1: every 1.1 row is unchanged. \(y\) is not an alias of \(W
 | \(T_{\rm EM}\) | Electromagnetic stress-energy tensor | Standard | Physics | Established (background) |
 | \(y\) | Positive real sequence at integer indices. Input a future dataset would have to supply before A4-WC-02 can be tested. Not a laboratory quantity in this repository. | Dimensionless if compared with \(W(n)\). A dimensionful \(y\) is a different comparison. | `proofs/a4-wc-02-falsification-protocol.md` | Protocol placeholder |
 | \(\rho(n)\) | Ratio of successive ratios, \(y(n+2)y(n)/y(n+1)^2\). Acceptance value of the exponential-affine shape: \(1\). | Dimensionless | Same protocol | Protocol placeholder |
+| \(\mathbb{T}^3\) | Closed flat 3-torus used as the model space for momentum bookkeeping. Empty boundary. | Compact 3-manifold. Periods below fix the flat chart. | A1-SP-01 | Modeling stipulation |
+| \(L_1, L_2, L_3\) | Positive periods of the flat chart on \(\mathbb{T}^3\). No numerical values are adopted. | Length. Each \(L_i > 0\). | Same stipulation | Symbolic periods |
+| \(x_1, x_2, x_3\) | Coordinates on the fundamental domain \([0, L_1]\times[0, L_2]\times[0, L_3]\). Not the sequence \(y\), and not the recursion index \(n\). | Length | Same chart | Chart coordinates |
+| \(\mathbf{v}\) | Flux field of the torus requirement. A \(C^1\) periodic map on the chart. Not identified with a row of \(T_{\rm eff}\). | Unassigned until a coupling supplies a tensor. The chart checks do not need that assignment. | `proofs/torus-momentum-closure-requirement.md` | Lemma field |
 
 **Notes**
 - All symbols require explicit units and domain before use in any derivation.
@@ -28,5 +32,6 @@ Compatibility with 1.1: every 1.1 row is unchanged. \(y\) is not an alias of \(W
 - \(W(3) = 0.08\) is normalization of the ansatz, not evidence that the pin is a physical constant.
 - \(W\) and \(W_\star\) are not interchangeable. Their difference is \((8\pi - 25)/(100\pi) \neq 0\) because \(\pi \neq 25/8\).
 - Deprecated indexing \(W(n) = W\exp(\xi(n-1))\) is out of scope for new work here. It is a different function: it equals \(e^{2\xi} W(n)\), and \(e^{2\xi} \neq 1\).
-- See M1-source-reconciliation.md for the M1 status table. Cycle 1 does not reopen those locks. Cycle 2 does not reopen them either.
+- See M1-source-reconciliation.md for the M1 status table. Cycle 1 does not reopen those locks. Cycle 2 does not reopen them either. Cycle 3 does not reopen them.
+- \(\mathbf{v}\) is not \(T_{\rm eff}\), and a nonzero slab flux of \(\mathbf{v}\) is not a force.
 - \(\rho(n) = 1\) is a structural target. It is not a rewriting of \(0.08\) or \(0.23\). Passing it would not select those pins. The protocol has no dataset.
