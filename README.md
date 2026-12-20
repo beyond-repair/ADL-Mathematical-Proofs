@@ -18,6 +18,8 @@ are written in `proofs/ware-constant-recursion-derivation.md` and checked with S
 
 **M3 cycle 2 (2026-12-13)** — the same identities are machine-checked in `formalizations/WareConstantRecursion.lean` (Lean 4.36.0, Mathlib v4.36.0, no `sorry`). The pins are definitions, encoding \(0.08 = 2/25\) and \(0.23 = 23/100\). `machineChecked` reports that algebraic check only. A dimensional audit leaves the Coherence Drive coupling unclosed. A surface-flux lemma is stated and not applied. A falsification protocol names the observable \(\rho(n) = 1\) and is not run on a dataset. Claim level unchanged.
 
+**M4 cycle 3 (2026-12-20)** — momentum bookkeeping is stated on the closed flat 3-torus of A1-SP-01. Periodic \(C^1\) fields have vanishing global divergence integral, and a local slab flux is cancelled by the complementary slab. The chart checks are in `notebooks/torus-flux-closure.py`. The coupling units stay TBD, so the requirement is not applied to \(T_{\rm eff}\). No force claim. Cycle record: `docs/research-log.md`.
+
 ## Status legend
 
 | Status | Meaning |
@@ -121,6 +123,8 @@ Cycle-1 entry points:
 - `proofs/coherence-drive-dimensional-audit.md`
 - `proofs/momentum-closure-surface-flux.md`
 - `proofs/a4-wc-02-falsification-protocol.md`
+- `proofs/torus-momentum-closure-requirement.md`
+- `notebooks/torus-flux-closure.py`
 - `docs/research-log.md`
 
 ## Related repositories

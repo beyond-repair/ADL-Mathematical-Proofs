@@ -36,3 +36,6 @@ M2 has started. The ansatz \(W(n) = 0.08\,e^{0.23(n-3)}\) is given algebraic ide
 
 ## Cycle 2 pointer (2026-12-13)
 The M1 locks are unchanged. Cycle 2 machine-checks the cycle-1 identities and audits the coupling. The audit does not assign units to \(\chi_{\rm vac}\) or \(\Psi_{\rm info}\), does not apply a momentum identity to \(T_{\rm eff}\), and does not add a propulsion claim. Symbol-registry version 1.2 adds only the falsification placeholders \(y\) and \(\rho\).
+
+## Cycle 3 pointer (2026-12-20)
+The M1 locks are unchanged. Cycle 3 records the momentum-closure requirement on the closed flat 3-torus stipulated by A1-SP-01. The coupling units remain TBD, the requirement is not applied to \(T_{\rm eff}\), and no propulsion claim is added. Symbol-registry version 1.3 adds the torus chart symbols and does not redefine \(W\) or the sequence \(y\).
