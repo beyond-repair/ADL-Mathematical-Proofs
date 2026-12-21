@@ -2,9 +2,9 @@
 
 **Rule**: One active definition per symbol. Redefinition requires version increment + deprecation notice + compatibility statement.
 
-**Version**: 1.3 (2026-12-20, cycle 3). Adds the torus chart symbols used by the momentum-closure requirement. Does not change the locked meaning of \(W\), and does not change \(\xi\), \(n_0\), \(W(n)\), \(W_\star\), \(\chi_{\rm vac}\), \(\Psi_{\rm info}\), \(T_{\rm eff}\), \(T_{\rm EM}\), \(y\), or \(\rho\).
+**Version**: 1.4 (2026-12-21, cycle 4). Quotes the sibling indexed symbol \((\nabla\Psi_{\rm info})^{ij}\) without adopting a construction. Does not change the locked meaning of \(W\), and does not change \(\xi\), \(n_0\), \(W(n)\), \(W_\star\), \(\chi_{\rm vac}\), \(\Psi_{\rm info}\), \(T_{\rm eff}\), \(T_{\rm EM}\), \(y\), \(\rho\), or the torus chart symbols.
 
-Compatibility with 1.2: every 1.2 row is unchanged. \(y\) remains the protocol sequence. It is not a torus coordinate. The new coordinate symbols are \(x_1, x_2, x_3\).
+Compatibility with 1.3: every 1.3 row is unchanged. The quoted indexed symbol is not a redefinition of \(\nabla\Psi_{\rm info}\), which remains unconstructed in this repository.
 
 | Symbol | Definition | Units / Domain | Provenance | Status |
 |--------|------------|----------------|------------|--------|
@@ -25,6 +25,7 @@ Compatibility with 1.2: every 1.2 row is unchanged. \(y\) remains the protocol s
 | \(L_1, L_2, L_3\) | Positive periods of the flat chart on \(\mathbb{T}^3\). No numerical values are adopted. | Length. Each \(L_i > 0\). | Same stipulation | Symbolic periods |
 | \(x_1, x_2, x_3\) | Coordinates on the fundamental domain \([0, L_1]\times[0, L_2]\times[0, L_3]\). Not the sequence \(y\), and not the recursion index \(n\). | Length | Same chart | Chart coordinates |
 | \(\mathbf{v}\) | Flux field of the torus requirement. A \(C^1\) periodic map on the chart. Not identified with a row of \(T_{\rm eff}\). | Unassigned until a coupling supplies a tensor. The chart checks do not need that assignment. | `proofs/torus-momentum-closure-requirement.md` | Lemma field |
+| \((\nabla\Psi_{\rm info})^{ij}\) | Sibling notation for a rank-2 object in the indexed coupling. The construction from \(\Psi_{\rm info}\) is not written in the freeze and is not adopted here. Not the scalar gradient. | TBD. Two indices are written; units are not. | coherence-drive `docs/MATH_THEORY_CLOSURE.md` §3, quoted | Quoted; construction undefined |
 
 **Notes**
 - All symbols require explicit units and domain before use in any derivation.
@@ -32,6 +33,7 @@ Compatibility with 1.2: every 1.2 row is unchanged. \(y\) remains the protocol s
 - \(W(3) = 0.08\) is normalization of the ansatz, not evidence that the pin is a physical constant.
 - \(W\) and \(W_\star\) are not interchangeable. Their difference is \((8\pi - 25)/(100\pi) \neq 0\) because \(\pi \neq 25/8\).
 - Deprecated indexing \(W(n) = W\exp(\xi(n-1))\) is out of scope for new work here. It is a different function: it equals \(e^{2\xi} W(n)\), and \(e^{2\xi} \neq 1\).
-- See M1-source-reconciliation.md for the M1 status table. Cycle 1 does not reopen those locks. Cycle 2 does not reopen them either. Cycle 3 does not reopen them.
+- See M1-source-reconciliation.md for the M1 status table. Cycles 1–4 do not reopen those locks.
+- A scalar gradient cannot be added to \(T_{\rm EM}\). The quoted indexed symbol is not thereby defined.
 - \(\mathbf{v}\) is not \(T_{\rm eff}\), and a nonzero slab flux of \(\mathbf{v}\) is not a force.
 - \(\rho(n) = 1\) is a structural target. It is not a rewriting of \(0.08\) or \(0.23\). Passing it would not select those pins. The protocol has no dataset.
