@@ -39,3 +39,6 @@ The M1 locks are unchanged. Cycle 2 machine-checks the cycle-1 identities and au
 
 ## Cycle 3 pointer (2026-12-20)
 The M1 locks are unchanged. Cycle 3 records the momentum-closure requirement on the closed flat 3-torus stipulated by A1-SP-01. The coupling units remain TBD, the requirement is not applied to \(T_{\rm eff}\), and no propulsion claim is added. Symbol-registry version 1.3 adds the torus chart symbols and does not redefine \(W\) or the sequence \(y\).
+
+## Cycle 4 pointer (2026-12-21)
+The M1 locks are unchanged. Cycle 4 audits the rank of the written coupling and the factoring of \(\chi_{\rm vac}\). It does not rewrite the M1 display, does not assign units, and does not add a propulsion claim. Symbol-registry version 1.4 quotes the sibling indexed symbol and does not define it.

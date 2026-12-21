@@ -20,6 +20,8 @@ are written in `proofs/ware-constant-recursion-derivation.md` and checked with S
 
 **M4 cycle 3 (2026-12-20)** — momentum bookkeeping is stated on the closed flat 3-torus of A1-SP-01. Periodic \(C^1\) fields have vanishing global divergence integral, and a local slab flux is cancelled by the complementary slab. The chart checks are in `notebooks/torus-flux-closure.py`. The coupling units stay TBD, so the requirement is not applied to \(T_{\rm eff}\). No force claim. Cycle record: `docs/research-log.md`.
 
+**M4 cycle 4 (2026-12-21)** — the written coupling is audited for tensor rank and for the step that pulls \(\chi_{\rm vac}\) out of a surface integral. A scalar gradient cannot be added to \(T_{\rm EM}\). The sibling rank-2 construction is unwritten. A coefficient that varies on a face does not factor out of the integral. Units stay TBD. Record: `proofs/coupling-rank-and-factoring-audit.md`.
+
 ## Status legend
 
 | Status | Meaning |
@@ -125,6 +127,8 @@ Cycle-1 entry points:
 - `proofs/a4-wc-02-falsification-protocol.md`
 - `proofs/torus-momentum-closure-requirement.md`
 - `notebooks/torus-flux-closure.py`
+- `proofs/coupling-rank-and-factoring-audit.md`
+- `notebooks/coupling-rank-audit.py`
 - `docs/research-log.md`
 
 ## Related repositories

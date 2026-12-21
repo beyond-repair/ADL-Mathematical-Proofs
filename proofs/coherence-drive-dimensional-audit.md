@@ -64,6 +64,9 @@ The coupling, as written, is not a dimensionally closed equation. No coupling th
 ## Cycle 3 pointer (2026-12-20)
 A re-read of the sibling freeze still finds no units for \(\chi_{\rm vac}\) or \(\Psi_{\rm info}\). The proposed laws C5 and C6 are not adopted. The audit verdict is unchanged. The torus momentum requirement does not supply the missing units.
 
+## Cycle 4 pointer (2026-12-21)
+The rank audit in `proofs/coupling-rank-and-factoring-audit.md` finds a second obstruction, prior to units: a scalar gradient is not a stress. The unit verdict of this note is unchanged.
+
 ## Falsifier for a later unit assignment
 
 A proposed assignment of \([\chi_{\rm vac}]\) and \([\Psi_{\rm info}]\) is rejected if the two sides of the sum then disagree, or if the assignment gives \(\xi\) a unit. Giving \(\xi\) a unit changes the written ansatz; that reading was already excluded in the cycle-1 derivation. Agreement of a numerical \(W(n)\) with \(0.08\) is not a unit check.
