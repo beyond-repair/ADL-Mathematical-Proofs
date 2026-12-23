@@ -18,6 +18,10 @@ are written in `proofs/ware-constant-recursion-derivation.md` and checked with S
 
 **M3 cycle 2 (2026-12-13)** — the same identities are machine-checked in `formalizations/WareConstantRecursion.lean` (Lean 4.36.0, Mathlib v4.36.0, no `sorry`). The pins are definitions, encoding \(0.08 = 2/25\) and \(0.23 = 23/100\). `machineChecked` reports that algebraic check only. A dimensional audit leaves the Coherence Drive coupling unclosed. A surface-flux lemma is stated and not applied. A falsification protocol names the observable \(\rho(n) = 1\) and is not run on a dataset. Claim level unchanged.
 
+**M4 cycle 3 (2026-12-20)** — momentum bookkeeping is stated on the closed flat 3-torus of A1-SP-01. Periodic \(C^1\) fields have vanishing global divergence integral, and a local slab flux is cancelled by the complementary slab. The chart checks are in `notebooks/torus-flux-closure.py`. The coupling units stay TBD, so the requirement is not applied to \(T_{\rm eff}\). No force claim. Cycle record: `docs/research-log.md`.
+
+**M4 cycle 4 (2026-12-21)** — the written coupling is audited for tensor rank and for the step that pulls \(\chi_{\rm vac}\) out of a surface integral. A scalar gradient cannot be added to \(T_{\rm EM}\). The sibling rank-2 construction is unwritten. A coefficient that varies on a face does not factor out of the integral. Units stay TBD. Record: `proofs/coupling-rank-and-factoring-audit.md`.
+
 ## Status legend
 
 | Status | Meaning |
@@ -121,6 +125,10 @@ Cycle-1 entry points:
 - `proofs/coherence-drive-dimensional-audit.md`
 - `proofs/momentum-closure-surface-flux.md`
 - `proofs/a4-wc-02-falsification-protocol.md`
+- `proofs/torus-momentum-closure-requirement.md`
+- `notebooks/torus-flux-closure.py`
+- `proofs/coupling-rank-and-factoring-audit.md`
+- `notebooks/coupling-rank-audit.py`
 - `docs/research-log.md`
 
 ## Related repositories

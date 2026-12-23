@@ -312,3 +312,297 @@ The algebraic milestone M3 is compiled. The next work is blocked on premises thi
 3. Execute the \(\rho\) protocol only after \(y\) is identified with a sequence that was not built from \(0.08\) or \(0.23\), and an uncertainty interval is pre-registered. The present algebraic check is not that execution.
 
 Not next: fitting \(0.08\), identifying \(W\) with \(W_\star\), or reading `machineChecked` as empirical validation.
+
+## Cycle 3 — 2026-12-20
+
+**Project**: ADL-Mathematical-Proofs
+**Objective**: Advance M4 by stating the momentum-closure requirement on the stipulated closed torus, without assigning coupling units and without a force claim.
+**Scope note**: \(W = 0.08\) is a research convention. This cycle does not call it a proved physical constant. `CLAIM_STATUS` stays RESEARCH, claim level ≤ 1.
+
+**Inspection at start**: `main` was at `df94d06412dfd629f78721ac3bbc289d2b77c3cf` (merge of PR #1). Open issues: none. Open pull requests: none. M1 is locked. M2 identities and M3 Lean checks are on `main`. The cycle-2 log left M4 blocked on units and M5 blocked on a dataset.
+
+### Accepted facts
+
+- Symbol-registry version 1.3. Every 1.2 row is unchanged. New symbols: \(\mathbb{T}^3\), periods \(L_1, L_2, L_3 > 0\), chart coordinates \(x_1, x_2, x_3\), and the flux field \(\mathbf{v}\). The sequence \(y\) is not a coordinate. \(\mathbf{v}\) is not a row of \(T_{\rm eff}\).
+- A1-SP-01: momentum bookkeeping models physical space as a closed, finite, flat 3-torus. Class A1, scope only. No numerical period is adopted.
+- On that chart, a \(C^1\) field whose components agree on opposite faces has \(\int_Q (\nabla\cdot\mathbf{v})\,dV = 0\), because the outward face fluxes cancel in pairs. The witness \(\mathbf{v} = (\sin(2\pi x_1/L_1), \sin(2\pi x_2/L_2), \sin(2\pi x_3/L_3))\) has volume integral \(0\) and face-flux sum \(0\).
+- The nonperiodic field \((x_1, 0, 0)\) has face gap \(L_1\) and face-flux sum \(L_1 L_2 L_3 \neq 0\). Periodicity is required for the cancellation.
+- On the same periodic witness, the quarter slab \([0, L_1/4]\times[0,L_2]\times[0,L_3]\) has outward flux \(L_2 L_3\), and the complementary slab has outward flux \(-L_2 L_3\). The sum is \(0\). Dropping the complement leaves a nonzero incomplete integral.
+- The divergence-free witness \((\sin(2\pi x_2/L_2), 0, 0)\) has closed face-flux sum \(0\). The half-period face integral is \(L_2 L_3/\pi \neq 0\). A partial face integral is not a closed-surface flux.
+- Limits: \(L_2 \to 0\) or \(L_3 \to 0\) sends the quarter-slab flux to \(0\). Those limits leave the positive-period chart. The residuals do not contain \(0.08\) or \(0.23\).
+- Re-read on 2026-12-20: coherence-drive `docs/MATH_THEORY_CLOSURE.md` writes \(T_{\rm eff}^{ij} = T_{\rm EM}^{ij} + W(n)\,\chi_{\rm vac}\,(\nabla\Psi_{\rm info})^{ij}\) and states that numerical values of \(\chi_{\rm vac}\) and \(\mathcal{G}\) are not established. C5 and C6 are listed there as proposed, not derived. This repository does not adopt them and does not rewrite the M1 display.
+- momentum-closure `COMPATIBLE_CLOSURE.md` cites coherence-drive `PHYSICS_COMPATIBLE_CLOSURE.md`. That path was absent from the coherence-drive `docs/` listing on 2026-12-20.
+- The unchanged Lean module still compiles. `sorry` occurs only in the comment on `machineChecked`. This cycle did not add a Lean theorem for the torus chart.
+
+### Rejected hypotheses
+
+- "A closed torus, by the global identity alone, forces every local slab flux to vanish." Rejected by the quarter-slab flux \(L_2 L_3 \neq 0\).
+- "A nonzero flux through part of a face is a closed-surface source." Rejected by the divergence-free witness: half-period integral \(L_2 L_3/\pi\), closed sum \(0\).
+- "The rectangle identity applies to the torus chart without periodicity." Rejected by \((x_1, 0, 0)\), whose face-flux sum is \(L_1 L_2 L_3\).
+- "The sibling freeze already assigns units to \(\chi_{\rm vac}\) and \(\Psi_{\rm info}\)." Rejected by the 2026-12-20 re-read. No unit was assigned in order to force a pass.
+- "C5 or C6 closes the coupling." Rejected as a status error. Both are recorded by the sibling file as proposed, not derived, and they are not unit assignments.
+- No propulsion hypothesis was opened. The torus identities are not applied to \(T_{\rm eff}\).
+
+### Open questions
+
+- Units of \(\chi_{\rm vac}\) and \(\Psi_{\rm info}\). Still TBD. The indexed sibling display does not fix them.
+- Which written form is the coupling under study: the M1 display without indices, or the sibling display with \((\nabla\Psi_{\rm info})^{ij}\)? Recorded as a discrepancy. Not resolved by rewriting either equation.
+- A derivation of \(\xi = 0.23\), or of the pin \(0.08\), that does not insert the value. Still none in this repository.
+- A2-WC-01 remains pending. A3-WC-01 remains incomplete.
+- The \(\rho\) protocol still has no identified sequence \(y\) and no pre-registered uncertainty interval.
+- Numerical periods of the model torus. None adopted. A later cycle that needs a number must register it as a new premise.
+
+### Locked invariants
+
+- Every lock from cycles 1 and 2 stands. \(W = 0.08\) is a convention. \(W(3) = 0.08\) is normalization.
+- A1-SP-01 is a scope stipulation. It is not an empirical finding.
+- No unit assignment for \(\chi_{\rm vac}\) or \(\Psi_{\rm info}\).
+- \(\mathbf{v}\) is not identified with \(T_{\rm eff}\).
+- A local slab flux is paired with the complementary flux. An incomplete surface integral is not a net source.
+- No propulsion claim, and no momentum-nonconservation claim.
+- Claim level stays ≤ 1.
+
+### Verification evidence
+
+SymPy, local, Python 3.12.3, sympy 1.14.0, pytest 9.2.0.
+
+Command:
+
+```text
+python3 -m pytest -q tests/test_ware_constant_symbolic.py tests/test_torus_flux_closure.py
+```
+
+Output:
+
+```text
+....................                                                     [100%]
+20 passed in 5.01s
+```
+
+Exit code 0. Thirteen tests are the cycle-1 and cycle-2 suite. Seven tests are the torus chart checks.
+
+Script transcript (`python3 notebooks/ware-constant-symbolic.py`), exit code 0:
+
+```text
+Ware recursion symbolic checks
+status: identities of the ansatz only; W = 0.08 is a research convention
+W_pin = 2/25
+xi = 23/100
+n_0 = 3
+normalization residual W(n_0) - W_pin = 0
+W(n+1)/W(n) = exp(23/100)
+dW/dn - xi*W residual = 0
+log-linearity residual = 0
+monotonicity hypotheses: W>0 and xi>0
+dW/dW_pin = exp(xi*(n - n_0))
+dW/dxi = W_pin*(n - n_0)*exp(xi*(n - n_0))
+dW/dn_0 = -W_pin*xi*exp(xi*(n - n_0))
+dW/dxi at n = n_0 = 0
+limit n -> +oo = oo
+limit n -> -oo = 0
+limit xi -> 0 = 2/25
+limit W_pin -> 0 = 0
+deprecated/canonical = exp(23/50)
+W_pin - W_star = (-25 + 8*pi)/(100*pi)
+quoted 1/8 crossing n = -400*log(2)/23 + 3 + 200*log(5)/23
+quoted bound is model-internal; not a no-ghost theorem
+dimension registry_reading: CONSISTENT
+dimension dimensionful_index_pure_xi: INCONSISTENT
+dimension dimensionful_index_with_inverse_unit: NOT_THE_WRITTEN_ANSATZ
+dimension W_versus_W_star: SAME_DIMENSION_NOT_SAME_QUANTITY
+structural rho residual on ansatz = 0
+structural rho on exp(n**2) = exp(2)
+structural rho residual on pin-carrying quadratic = -1 + exp(23/50)
+structural target is 1, not 0.08 or 0.23; no dataset
+all checks passed
+```
+
+Script transcript (`python3 notebooks/torus-flux-closure.py`), exit code 0:
+
+```text
+Torus flux-closure checks
+status: chart identities only; not a force result; W = 0.08 is a research convention
+periodic volume integral of divergence = 0
+periodic outward face-flux sum = 0
+periodic opposite-face mismatch = 0
+nonperiodic volume integral of divergence = L1*L2*L3
+nonperiodic outward face-flux sum = L1*L2*L3
+nonperiodic face gap at x1 = L1 versus x1 = 0 = L1
+quarter-slab outward flux = L2*L3
+complement outward flux = -L2*L3
+local plus complement = 0
+global divergence integral on the same field = 0
+divergence-free witness divergence = 0
+divergence-free full-period face flux = 0
+divergence-free half-period face flux = L2*L3/pi
+divergence-free closed face-flux sum = 0
+limit L2 -> 0 of quarter-slab flux = 0
+limit L3 -> 0 of quarter-slab flux = 0
+limit L1 -> 0 of nonperiodic face gap = 0
+Ware pins are not inputs to these residuals
+coupling units remain TBD; T_eff is not the flux field of this check
+all checks passed
+```
+
+Lean, unchanged source. Toolchain installed for this cycle: Lean 4.36.0 (`611c117bfaf7`, Release), Lake 5.0.0-src+611c117, Mathlib revision `fc4f59e577feb1a4956671bc04ac18aaaf8cd842`.
+
+Command:
+
+```text
+lake build
+```
+
+Output excerpt:
+
+```text
+✔ [5768/5770] Built WareConstantRecursion (1.4s)
+Build completed successfully (5770 jobs).
+```
+
+Exit code 0. The torus identities were not added to the Lean file. This compile rechecks the cycle-2 algebra only.
+
+### Confidence
+
+| Item | Classification |
+|------|----------------|
+| Torus chart residuals: periodic cancellation, nonperiodic counterexample, complementary slab fluxes, partial-face counterexample, period limits | Deterministic |
+| Cycle-2 Lean compile of the recursion identities, repeated on the unchanged source | Deterministic |
+| \(W = 0.08\), \(\xi = 0.23\), \(n_0 = 3\) as a description of a phenomenon | Hypothesis. Unchanged |
+| A1-SP-01 as a model of physical space | Locked scope stipulation. Not an empirical confidence rating |
+| Units of \(\chi_{\rm vac}\) and \(\Psi_{\rm info}\), and any coupling theorem | Unknown |
+| Application of the torus requirement to \(T_{\rm eff}\) | Unsupported. The field hypotheses are not met |
+| Propulsion, thrust, momentum non-conservation | Unsupported. Not claimed |
+
+Empirical, Strong, and Moderate are not used.
+
+### Next milestone
+
+M4 remains open. The conservation requirement is stated on the stipulated torus. The coupling is still not a dimensionally closed equation, so the requirement is not applied to \(T_{\rm eff}\).
+
+1. Do not assign \([\chi_{\rm vac}]\) or \([\Psi_{\rm info}]\) unless a later cycle registers that assignment as a new A4 premise and re-runs the homogeneity falsifier.
+2. Do not identify \(\mathbf{v}\) with a row of \(T_{\rm eff}\) before that assignment, and do not drop the complementary slab.
+3. M5 stays blocked until \(y\) is identified with a sequence that was not built from \(0.08\) or \(0.23\), and an uncertainty interval is pre-registered.
+
+Not next: fitting \(0.08\), identifying \(W\) with \(W_\star\), choosing a numerical torus period, or reading a slab flux as a force.
+
+## Cycle 4 — 2026-12-21
+
+**Project**: ADL-Mathematical-Proofs
+**Objective**: Advance M4 by auditing the written coupling for tensor rank and for the factoring of \(\chi_{\rm vac}\), without assigning units and without a force claim.
+**Scope note**: \(W = 0.08\) is a research convention. This cycle does not call it a proved physical constant. `CLAIM_STATUS` stays RESEARCH, claim level ≤ 1.
+
+**Inspection at start**: Continued on `cursor/m4-torus-momentum-closure-6494` at `bcd7b78ae63a6fd1156ab24f3d1b8fbff4f6447d`. PR #2 was open, mergeable, and had no review comments. `main` was still `df94d06412dfd629f78721ac3bbc289d2b77c3cf`. The only open issue was PR #2. Sibling coherence-drive HEAD was still `a2c7df54540ad17553ddca42318a7ce150ce012a`.
+
+### Accepted facts
+
+- Symbol-registry version 1.4. Every 1.3 row is unchanged. The sibling notation \((\nabla\Psi_{\rm info})^{ij}\) is quoted as a rank-2 symbol whose construction is undefined. It is not a redefinition of the scalar gradient.
+- The M1 display and the sibling indexed display remain different written forms. Neither was rewritten.
+- If \(\Psi_{\rm info}\) is a scalar and \(\nabla\) is the spatial gradient, \(\nabla\Psi_{\rm info}\) has shape \((3,)\) and a stress has shape \((3, 3)\). SymPy refuses to add a length-3 vector to a \(3\times 3\) matrix. That reading cannot enter the sum with \(T_{\rm EM}\).
+- The sibling section writes both \((\nabla\Psi_{\rm info})^{ij}\) and \(|\nabla\Psi_{\rm info}|\). The freeze does not write the map from \(\Psi_{\rm info}\) to the indexed object.
+- At fixed \(n\), \(W(n)\) is independent of the chart coordinates, so it factors out of a face integral. On the unit-density face \(x_1 = L_1/4\), the residual is \(0\).
+- The sibling factoring \(\Delta F(n) = W(n)\,\chi_{\rm vac}\,\mathcal{G}\) needs \(\chi_{\rm vac}\) fixed. The same section states the scaling ratio under "fixed geometry, fixed \(\chi_{\rm vac}\)".
+- Witness: coefficient \(1 + x_2/L_2\) on that face has integral \(3 L_2 L_3/2\). Pulling out the value at \(x_2 = 0\) gives \(L_2 L_3\). The residual is \(L_2 L_3/2 \neq 0\). After multiplication by \(2/25\), the residual is \(L_2 L_3/25 \neq 0\).
+- Limit \(L_2 \to 0\) sends that residual to \(0\) by collapsing the face.
+- C5 and C6 remain quoted proposals. They were not adopted. Units of \(\chi_{\rm vac}\) and \(\Psi_{\rm info}\) remain TBD.
+- The unchanged Lean module still compiles. This cycle did not add a Lean theorem.
+
+### Rejected hypotheses
+
+- "A scalar spatial gradient can be added to \(T_{\rm EM}\)." Rejected by the shape mismatch and by the refused matrix sum.
+- "The sibling indexed notation defines how \(\Psi_{\rm info}\) produces a rank-2 object." Rejected by the absence of that construction in the freeze, and by the co-presence of the magnitude \(|\nabla\Psi_{\rm info}|\).
+- "\(\chi_{\rm vac}\) factors out of the surface integral without a constancy premise." Rejected by the residual \(L_2 L_3/2\).
+- "Multiplying by the Ware pin repairs that factoring step." Rejected by the residual \(L_2 L_3/25\).
+- "The sibling freeze acquired a unit assignment since cycle 3." Rejected by the unchanged HEAD `a2c7df5` and the re-read of §3.
+- No propulsion hypothesis was opened. No rank-2 construction was adopted.
+
+### Open questions
+
+- Which rank-2 construction, if any, should be registered as a new premise? None was chosen.
+- Units of \(\chi_{\rm vac}\) and \(\Psi_{\rm info}\). Still TBD.
+- Whether \(\chi_{\rm vac}\) is constant on the audit surface. Not assumed.
+- A derivation of \(\xi = 0.23\), or of the pin \(0.08\), that does not insert the value. Still none in this repository.
+- A2-WC-01 remains pending. A3-WC-01 remains incomplete.
+- The \(\rho\) protocol still has no identified sequence \(y\) and no pre-registered uncertainty interval.
+- Numerical periods of the model torus. None adopted.
+
+### Locked invariants
+
+- Every lock from cycles 1–3 stands. \(W = 0.08\) is a convention. \(W(3) = 0.08\) is normalization.
+- No unit assignment for \(\chi_{\rm vac}\) or \(\Psi_{\rm info}\).
+- No adopted construction of \((\nabla\Psi_{\rm info})^{ij}\).
+- \(\chi_{\rm vac}\) is not pulled out of a surface integral without a constancy premise.
+- \(\mathbf{v}\) is not identified with \(T_{\rm eff}\).
+- No propulsion claim, and no momentum-nonconservation claim.
+- Claim level stays ≤ 1.
+
+### Verification evidence
+
+SymPy, local, Python 3.12.3, sympy 1.14.0, pytest 9.2.0.
+
+Command:
+
+```text
+python3 -m pytest -q tests/test_ware_constant_symbolic.py tests/test_torus_flux_closure.py tests/test_coupling_rank_audit.py
+```
+
+Output:
+
+```text
+.........................                                                [100%]
+25 passed in 5.30s
+```
+
+Exit code 0. Twenty tests are the cycle-1 through cycle-3 suite. Five tests are the rank and factoring checks.
+
+Script transcript (`python3 notebooks/coupling-rank-audit.py`), exit code 0:
+
+```text
+Coupling rank and factoring audit
+status: written-form checks only; units stay TBD; not a force result
+scalar-gradient shape = (3,)
+stress shape = (3, 3)
+vector plus stress refused = True
+constant W factoring residual = 0
+varying chi face integral = 3*L2*L3/2
+chi pulled out at x2 = 0 = L2*L3
+factoring residual = L2*L3/2
+pin-weighted factoring residual = L2*L3/25
+limit L2 -> 0 of factoring residual = 0
+C5 and C6 are not adopted; chi_vac and Psi_info units stay TBD
+all checks passed
+```
+
+`python3 notebooks/ware-constant-symbolic.py` and `python3 notebooks/torus-flux-closure.py` both exited 0 and printed `all checks passed`. The Ware transcript matched the cycle-3 record, including `W_pin - W_star = (-25 + 8*pi)/(100*pi)`. The torus transcript matched the cycle-3 record, including quarter-slab flux `L2*L3` and complement `-L2*L3`.
+
+Lean, unchanged source. Command: `lake build`. Output line:
+
+```text
+Build completed successfully (5762 jobs).
+```
+
+Exit code 0. Lake also printed remote-URL notices for dependencies. Those notices contain no theorem content. The job count on this rebuild is the count printed by this run.
+
+### Confidence
+
+| Item | Classification |
+|------|----------------|
+| Shape refusal, constant-weight factoring residual, varying-coefficient residual, pin-weighted residual, collapsed-face limit | Deterministic |
+| Repeated Ware and torus notebook checks, and the Lean rebuild of the unchanged module | Deterministic |
+| \(W = 0.08\), \(\xi = 0.23\), \(n_0 = 3\) as a description of a phenomenon | Hypothesis. Unchanged |
+| A1-SP-01 | Locked scope stipulation. Not an empirical confidence rating |
+| Rank-2 construction, units of \(\chi_{\rm vac}\) and \(\Psi_{\rm info}\), and any coupling theorem | Unknown |
+| Application of the torus requirement to \(T_{\rm eff}\) | Unsupported |
+| Propulsion, thrust, momentum non-conservation | Unsupported. Not claimed |
+
+Empirical, Strong, and Moderate are not used.
+
+### Next milestone
+
+M4 remains open. Rank and factoring obstructions are now recorded beside the unit obstruction. The coupling is still not a tensor equation of this repository.
+
+1. Do not adopt a rank-2 construction unless a later cycle registers it as a new premise.
+2. Do not assign units unless that assignment is a new A4 premise and survives the homogeneity falsifier.
+3. Do not pull \(\chi_{\rm vac}\) out of a surface integral without a constancy premise.
+4. M5 stays blocked until \(y\) is identified with a sequence that was not built from \(0.08\) or \(0.23\), and an uncertainty interval is pre-registered.
+
+Not next: fitting \(0.08\), choosing a Hessian or an outer product by convenience, or reading a face integral as a force.

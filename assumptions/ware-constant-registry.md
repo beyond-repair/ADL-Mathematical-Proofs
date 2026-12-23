@@ -25,6 +25,7 @@ ADL-SEEM v3.0, as published in [beyond-repair/ADL-SEEM](https://github.com/beyon
 | A4-WC-02 | A4 (Model) | The function under study is \(W(n) = W\exp(\xi(n-n_0))\) with written pins \(W = 0.08\), \(\xi = 0.23\), \(n_0 = 3\). | Hypothesis / Provisional ansatz | Canonical form quoted from m2-renormalization-law. Algebraic consequences are identities of this definition. They do not establish the definition. |
 | A4-WC-03 | A4 (Model) | \(\xi = 0.23\) is a free parameter of A4-WC-02. | Unvalidated parameter | Not derived in this repository. Sibling derivation inventory records 0.23 as not derived. That citation is not a derivation either. |
 | A4-WC-04 | A4 (Model) | The dimensionally consistent reading of the written ansatz is that \(n\), \(n_0\), \(\xi\), \(W\), and \(W(n)\) are dimensionless. | Working reading | Forced by a pure-number \(\xi\) together with the dimensionless registry entry for \(W\). A dimensionful \(n\) with that pure-number \(\xi\) is inconsistent. |
+| A1-SP-01 | A1 (User) | Momentum bookkeeping in this repository models physical space as a closed, finite, flat 3-torus with positive periods \(L_1, L_2, L_3\). | Locked (scope only) | Explicit cycle direction. A scope stipulation, not an observation and not a derivation from \(W(n)\). No numerical period is adopted. Classified A1 because the direction fixes scope. It is not an A4 functional form of the Ware ansatz. |
 
 ## Critical Status Distinction (M1 Correction)
 - **W = 0.08 is locked as a research convention and reference value.**
@@ -40,7 +41,7 @@ ADL-SEEM v3.0, as published in [beyond-repair/ADL-SEEM](https://github.com/beyon
 
 ## Open Questions
 - Exact provenance and first-principles derivation of baseline W.
-- Dimensional consistency of the Coherence Drive coupling. Cycle 2 audited the written sum and left \([\chi_{\rm vac}]\) and \([\Psi_{\rm info}]\) TBD. The coupling is not dimensionally closed, and no coupling theorem is stated. Record: `proofs/coherence-drive-dimensional-audit.md`. The surface-flux identity in `proofs/momentum-closure-surface-flux.md` is not applied to \(T_{\rm eff}\).
+- Dimensional consistency of the Coherence Drive coupling. Cycle 2 audited the written sum and left \([\chi_{\rm vac}]\) and \([\Psi_{\rm info}]\) TBD. Cycle 3 re-read the sibling freeze and still found no unit assignment. Cycle 4 records that a scalar gradient cannot be added to \(T_{\rm EM}\), that the sibling rank-2 construction is unwritten, and that pulling \(\chi_{\rm vac}\) out of a surface integral needs a constancy premise. C5 and C6 remain unadopted proposals. The coupling is not dimensionally closed, and no coupling theorem is stated. Records: `proofs/coherence-drive-dimensional-audit.md`, `proofs/coupling-rank-and-factoring-audit.md`. The surface-flux identity and the torus requirement are not applied to \(T_{\rm eff}\).
 - Execution of the A4-WC-02 falsification protocol. The observable is named: \(\rho(n) = 1\), which is not \(0.08\) or \(0.23\). The dataset, the identification of \(y\), and the uncertainty interval are still absent, so the protocol is not run and A4-WC-02 is not upgraded. Record: `proofs/a4-wc-02-falsification-protocol.md`.
 - Whether \(\xi = 0.23\) has a derivation that does not put the value in by hand.
 - Living list for cycle 1: `docs/research-log.md`.

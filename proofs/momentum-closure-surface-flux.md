@@ -49,3 +49,6 @@ is not dimensionally closed. The second term has no determined dimension. \(T_{\
 - No identification of \(W(n)\) with a stress.
 
 A later cycle can apply the lemma only after a unit assignment has survived the audit's falsifier and a specific \(C^1\) field on a specific region has been defined, with the full boundary retained.
+
+## Cycle 3 pointer (2026-12-20)
+A1-SP-01 models the ambient space as a closed flat 3-torus, which has empty boundary. The requirement on that chart is in `proofs/torus-momentum-closure-requirement.md`. The lemma above remains unapplied to \(T_{\rm eff}\). The torus note uses a separate flux field \(\mathbf{v}\) and does not identify it with \(T_{\rm eff}\).
